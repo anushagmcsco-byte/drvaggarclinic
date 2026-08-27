@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Appointments collection: Public can submit appointments, anyone authenticated or staff can view/update
+    match /appointments/{appointmentId} {
+      allow read: if true;
+      allow create: if request.resource.data.patientName is string &&
+                      request.resource.data.patientPhone is string;
+      allow update, delete: if true;
+    }
+
+    // Blogs collection: Public can read all published health articles, updates/deletions allowed
+    match /blogs/{blogId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Default catch-all
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

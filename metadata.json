@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Vaggar Hospital",
+  "description": "Dr. Vaggar Hospital (Heart & Kidney Care Centre) - Specialized Cardiology, Nephrology & Advanced Diagnostics in Vijayapura, Karnataka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
